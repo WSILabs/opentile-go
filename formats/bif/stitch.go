@@ -73,7 +73,8 @@ func (l *Layout) TilesIntersecting(x, y, w, h int) []TilePlacement {
 // frame is placed independently at its scaled compacted position, so the frame
 // overlap baked inside a reduced tile is removed.
 func (l *Layout) SubtilesIntersecting(shift uint, x, y, w, h int) []TilePlacement {
-	uw, uh := l.tileW>>shift, l.tileH>>shift
+	// Same ceil-sized footprint as levelImpl.unitSize (#137).
+	uw, uh := ceilShift(l.tileW, shift), ceilShift(l.tileH, shift)
 	x1, y1 := x+w, y+h
 	var out []TilePlacement
 	for _, p := range l.Placements() {

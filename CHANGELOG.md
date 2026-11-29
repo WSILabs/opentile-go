@@ -11,6 +11,16 @@ upstream references, and retirement audit per milestone.
 
 ## [Unreleased]
 
+### Fixed
+- **Legacy BIF: no more 1-px white seams on the coarsest stitched levels
+  (#137).** Reduced-level subtiles were sized `TileSize >> level`, rounded
+  down. Legacy iScan frames are 1360 px tall, so at L9 a frame is 2.66 px but
+  was drawn 2 px tall, while frame rows sit up to 2.52 px apart: every
+  frame-row boundary showed a white row (56 rows on OS-1 L9, 43 on OS-2 L9),
+  and L7/L8 had occasional short white dashes. Subtiles are now rounded up,
+  and the compositors (`ReadRegion`, `StitchedTile`, `ScaledStrips`) clip
+  them to the decoded tile. DP BIF and every other format are byte-identical.
+
 ## [0.65.0] — 2026-11-27
 
 ### Changed

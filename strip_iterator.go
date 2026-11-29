@@ -287,8 +287,10 @@ func (it *StripIterator) Next() (*decoder.Image, error) {
 		}
 		ax0 := maxInt(tileLevelX, cx0)
 		ay0 := maxInt(tileLevelY, cy0)
-		ax1 := minInt(tileLevelX+uw, cx1)
-		ay1 := minInt(tileLevelY+uh, cy1)
+		// Clip to the decoded pixels too: a subtile unit may extend past its
+		// source tile's edge (the unit size is rounded up, #137).
+		ax1 := minInt(minInt(tileLevelX+uw, cx1), tileLevelX+tileImg.Width-cropX)
+		ay1 := minInt(minInt(tileLevelY+uh, cy1), tileLevelY+tileImg.Height-cropY)
 		if ax0 >= ax1 || ay0 >= ay1 {
 			return nil
 		}
@@ -325,7 +327,9 @@ func (it *StripIterator) Next() (*decoder.Image, error) {
 				// (all in the effective/idct-scaled domain).
 				sc, sr, cropX, cropY := sub.SubtileSource(it.sourceLevel.Index, tp.Col, tp.Row)
 				uw, uh := sub.UnitSize(it.sourceLevel.Index)
-				if err := blitOneTile(tileKey{tx: sc, ty: sr}, effX, effY, cropX/es, cropY/es, uw/es, uh/es); err != nil {
+				// Round the unit up so scaled units still meet (#137); blitOneTile
+				// clips the overhang to the decoded tile.
+				if err := blitOneTile(tileKey{tx: sc, ty: sr}, effX, effY, cropX/es, cropY/es, ceilDiv(uw, es), ceilDiv(uh, es)); err != nil {
 					return nil, err
 				}
 				continue

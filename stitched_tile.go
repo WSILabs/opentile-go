@@ -46,6 +46,13 @@ func compositeStitchedLoop(rl regionLayout, level, regionX, regionY, x0, y0, x1,
 		if err != nil {
 			return err
 		}
+		// A subtile unit may extend past its source tile's edge (the unit size is
+		// rounded up, #137); clip to the decoded pixels.
+		ix1 = minInt(ix1, tileX+src.Width-cropX)
+		iy1 = minInt(iy1, tileY+src.Height-cropY)
+		if ix0 >= ix1 || iy0 >= iy1 {
+			continue
+		}
 		blitInto(src, cropX+(ix0-tileX), cropY+(iy0-tileY), ix1-ix0, iy1-iy0, dst, ix0-regionX, iy0-regionY)
 	}
 	return nil
