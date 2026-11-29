@@ -333,13 +333,28 @@ func (l *levelImpl) TileOrigin(col, row int) (x, y int, ok bool) {
 	return l.layout.TileOrigin(col, row)
 }
 
-// unitSize is the compositing-unit size: the subtile size (tileSize>>shift) for
-// a subtile level, else the full stored tile size.
+// unitSize is the compositing-unit size: the subtile size for a subtile level,
+// else the full stored tile size.
+//
+// The subtile size is ceil(tileSize/2^shift), not the floor. Unit origins are
+// floor(L0 origin/2^shift), so neighboring frames can land up to
+// ceil(L0 pitch/2^shift) apart; with L0 pitch <= TileH (frames overlap) only a
+// ceil-sized unit is guaranteed to reach the next frame. A floored unit left
+// 1-px white rows between frame rows wherever TileH isn't a multiple of 2^shift
+// (#137: legacy iScan TileH=1360 at L9 is 2.66 px, floored to 2, while frame
+// rows are up to 2.52 px apart). The compositors clip the extra row to the
+// decoded tile's bounds. TileW=1024 and DP's 1024x1024 tiles divide exactly, so
+// they're unchanged.
 func (l *levelImpl) unitSize() (w, h int) {
 	if l.subtileL0 != nil {
-		return l.tileSize.W >> l.subtileShift, l.tileSize.H >> l.subtileShift
+		return ceilShift(l.tileSize.W, l.subtileShift), ceilShift(l.tileSize.H, l.subtileShift)
 	}
 	return l.tileSize.W, l.tileSize.H
+}
+
+// ceilShift is ceil(v / 2^sh) for v >= 0.
+func ceilShift(v int, sh uint) int {
+	return (v + (1 << sh) - 1) >> sh
 }
 
 // subtileSource maps a compositing unit (col,row) to the stored tile to decode
