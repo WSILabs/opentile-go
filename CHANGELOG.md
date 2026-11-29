@@ -20,6 +20,12 @@ upstream references, and retirement audit per milestone.
   and L7/L8 had occasional short white dashes. Subtiles are now rounded up,
   and the compositors (`ReadRegion`, `StitchedTile`, `ScaledStrips`) clip
   them to the decoded tile. DP BIF and every other format are byte-identical.
+- **Stitched `ReadRegion` no longer re-decodes the stored tile per frame
+  (#140).** On stitched levels (BIF; DZI/SZI with overlap), `ReadRegion` and
+  `ReadRegionInto` at scale 1 now decode through the per-slide frame cache that
+  `StitchedTile` uses. Before, a BIF reduced level decoded its stored tile
+  once per L0 frame: a whole-level read of OS-1 L9 took 51 s, Ventana-1 L5
+  3.7 s; both now take about 10 ms. Output is byte-identical.
 
 ## [0.65.0] — 2026-11-27
 

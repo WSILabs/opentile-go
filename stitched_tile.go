@@ -145,17 +145,28 @@ func (s *Slide) imageStitchedTileInto(image, level, tx, ty int, dst *decoder.Ima
 	if x0 >= x1 || y0 >= y1 {
 		return nil // fully outside the stitched hull → white tile
 	}
-	fc := s.frameCacheFor()
-	// Composite in dst's format: blitInto requires src and dst share a format,
-	// and the cache frames must be decoded accordingly. Use a copy of opts with
-	// the format pinned to dst.Format (full-slice cap so the caller's backing
-	// array is never mutated).
-	loadOpts := append(opts[:len(opts):len(opts)], WithFormat(dst.Format))
 	return compositeStitchedLoop(rl, level, x0, y0, x0, y0, x1, y1, lvl.TileSize.W, lvl.TileSize.H, dst,
-		func(col, row int) (*decoder.Image, error) {
-			key := frameCacheKey{image: image, level: level, col: col, row: row, format: dst.Format}
-			return fc.getOrLoad(key, func() (*decoder.Image, error) {
-				return s.imageDecodedTile(image, level, col, row, loadOpts...)
-			})
+		s.cachedFrameFetch(image, level, dst.Format, opts))
+}
+
+// cachedFrameFetch is the compositeStitchedLoop fetch backed by the per-Slide
+// decoded-frame cache: each stored tile is decoded once (per pixel format) and
+// shared by every subtile/display tile/region that composites from it. Frames
+// are decoded in format, the format of the dst being composited (blitInto
+// requires src and dst to match), from a copy of opts with the format pinned
+// (full-slice cap so the caller's backing array is never mutated). Only valid
+// at scale 1: the cache key has no scale.
+func (s *Slide) cachedFrameFetch(image, level int, format decoder.PixelFormat, opts []DecodeOption) func(col, row int) (*decoder.Image, error) {
+	fc := s.frameCacheFor()
+	loadOpts := append(opts[:len(opts):len(opts)], WithFormat(format))
+	return func(col, row int) (*decoder.Image, error) {
+		key := frameCacheKey{image: image, level: level, col: col, row: row, format: format}
+		return fc.getOrLoad(key, func() (*decoder.Image, error) {
+			t, err := s.imageDecodedTile(image, level, col, row, loadOpts...)
+			if err != nil {
+				return nil, fmt.Errorf("opentile: decode tile (%d,%d) at level %d: %w", col, row, level, err)
+			}
+			return t, nil
 		})
+	}
 }

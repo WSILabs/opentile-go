@@ -65,9 +65,11 @@ func regionLayoutOf(v any) (regionLayout, bool) {
 // Requires a registered decoder for the level's Compression — same
 // constraint as DecodedTile.
 //
-// Internally spans the relevant tiles and decodes each once.
-// Adjacent ReadRegion calls do NOT share a decoded-tile cache; for
-// high-throughput patterns use the ScaledStrips iterator (v0.26).
+// Internally spans the relevant tiles and decodes each once. On a regular
+// tile grid adjacent ReadRegion calls do NOT share a decoded-tile cache; for
+// high-throughput patterns use the ScaledStrips iterator (v0.26). Stitched
+// (overlapping) levels decode through the per-Slide frame cache that
+// StitchedTile uses, so adjacent calls there do share decoded tiles.
 func (s *Slide) imageReadRegion(image, level int, r Region, opts ...DecodeOption) (*decoder.Image, error) {
 	if r.Size.W <= 0 || r.Size.H <= 0 {
 		return nil, ErrRegionEmpty
@@ -144,6 +146,16 @@ func (s *Slide) imageReadRegionImpl(image, level, x, y int, dst *decoder.Image, 
 			return ErrRegionEmpty
 		}
 		fillWhite(dst) // stitched output always white-initialized (overlaps/gaps)
+		// Fetch through the per-Slide decoded-frame cache, as StitchedTile does
+		// (#140). A subtile level (BIF reduced levels) composites one unit per L0
+		// frame, so a stored tile feeds up to 2ⁱ×2ⁱ units, often non-consecutively;
+		// the single-tile caches below re-decoded it for nearly every unit (OS-1
+		// L9: ~1700 decodes, 51 s vs 10 ms). The cache key has no scale, so scaled
+		// reads keep the per-call paths.
+		if newDecodeConfig(opts).scale <= 1 {
+			return compositeStitchedLoop(rl, level, x, y, x0, y0, x1, y1,
+				lvl.TileSize.W, lvl.TileSize.H, dst, s.cachedFrameFetch(image, level, dst.Format, opts))
+		}
 		// Subtile layouts (BIF reduced levels) fetch the same source tile for
 		// every subtile of it (2ⁱ×2ⁱ subtiles share one source). Cache the
 		// last-decoded source so a run of subtiles from one tile decodes it once.
