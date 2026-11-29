@@ -12,6 +12,7 @@ import (
 
 	opentile "github.com/wsilabs/opentile-go"
 	"github.com/wsilabs/opentile-go/formats/bif"
+	"github.com/wsilabs/opentile-go/internal/testutil"
 )
 
 // TestBIFAccessors exercises Image / Tiler accessors on real BIF
@@ -135,7 +136,8 @@ func TestBIFAccessors(t *testing.T) {
 			gotTypes := make(map[opentile.AssociatedType]bool)
 			for _, a := range ai {
 				gotTypes[a.Type()] = true
-				if _, err := a.Bytes(); err != nil {
+				// Legacy BIF synthesizes its label by decoding, so it needs a codec.
+				if _, err := a.Bytes(); err != nil && !testutil.NoDecode(err) {
 					t.Errorf("Associated[%q].Bytes: %v", a.Type(), err)
 				}
 			}

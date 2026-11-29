@@ -1,80 +1,118 @@
 # Building opentile-go on Windows
 
 opentile-go builds on Windows (x86-64) with **cgo + all six codec decoders**
-(jpeg, jpeg2000, htj2k, jpegxl, avif, webp). cgo needs a MinGW-w64/gcc
-toolchain (not MSVC), and the codec C libraries are provided by **vcpkg** using
-the built-in `x64-mingw-static` triplet — openjph (HTJ2K) is not packaged for
-MSYS2, and vcpkg is the only path that builds it for MinGW.
+(jpeg, jpeg2000, htj2k, jpegxl, avif, webp) plus lcms2. cgo needs a
+MinGW-w64/gcc toolchain (not MSVC), and the codec C libraries come from
+**vcpkg** with the `x64-mingw-static` triplet (openjph, for HTJ2K, isn't an
+MSYS2 package, so vcpkg is the only MinGW route for it).
 
-This mirrors the `integration-windows` job in `.github/workflows/ci.yml`.
+The recipe below is the `integration-windows` job in
+`.github/workflows/ci.yml`, made local. Pure-Go work needs none of it:
+`CGO_ENABLED=0 go test ./...` runs with a plain Go install, and every
+codec-dependent test skips.
 
-## Prerequisites
+## Toolchain: match CI exactly
 
-1. **Go** — install from https://go.dev/dl/ (the standard Windows amd64 build).
-   The module's `go 1.25.0` directive auto-fetches the matching toolchain.
-2. **MSYS2** — install from https://www.msys2.org/. Then, in an *MSYS2 MINGW64*
-   shell:
-   ```sh
-   pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake \
-     mingw-w64-x86_64-ninja mingw-w64-x86_64-pkgconf
-   ```
-   Put the MinGW64 bin dir on PATH (e.g. `C:\msys64\mingw64\bin`) — it carries
-   `gcc` and `pkgconf`. Do **not** use Git-for-Windows' own `mingw64`, which has
-   no gcc/pkgconf.
-3. **vcpkg** — clone and bootstrap:
-   ```sh
-   git clone https://github.com/microsoft/vcpkg C:/vcpkg
-   # Pin to the "builtin-baseline" in this repo's vcpkg.json for reproducibility:
-   git -C C:/vcpkg checkout "$(python -c "import json;print(json.load(open('vcpkg.json'))['builtin-baseline'])")"
-   C:/vcpkg/bootstrap-vcpkg.bat -disableMetrics
-   ```
+Use **winlibs GCC 15.3 (MSVCRT build)**, the same zip CI uses (the URL is in
+the "Install MinGW GCC 15.3" step of `ci.yml`). Don't use MSYS2: it now ships
+GCC 16, which released CMake can't ABI-probe for the vcpkg codec build, and its
+runtime DLLs crash winlibs-built C++ codecs when both are on PATH.
 
-## Build the codec libraries
+Keep the toolchain **off the global PATH**, so MSVC-based builds on the same
+machine (e.g. openscope-qt) are unaffected. `scripts/devenv.sh` expects this
+layout (override the root with `OT_TOOLS`):
 
-From the repo root (which contains `vcpkg.json`):
-
-```sh
-C:/vcpkg/vcpkg install --triplet x64-mingw-static \
-  --overlay-triplets=./.github/vcpkg-triplets --x-install-root=./vcpkg_installed
+```
+%USERPROFILE%\tools\mingw-go\
+  winlibs\mingw64\bin\   winlibs GCC 15.3 msvcrt (unzipped as-is)
+  vcpkg\                 vcpkg at vcpkg.json's "builtin-baseline"
 ```
 
-The overlay is vcpkg's stock `x64-mingw-static` plus
-`-Wa,-muse-unaligned-vector-move`, a guard against GCC bug 54412. Some MinGW
-GCC builds (e.g. winlibs 15.3, which CI uses) emit aligned AVX stores to the
-stack, which only has 16-byte alignment on Win64. libjxl's decoder and openjph's
-encoder then crash intermittently with an access violation at
-`0xffffffffffffffff`. Keep the overlay even if your GCC doesn't show it.
+## One-time setup
 
-The first run compiles openjph, libjxl, and libavif/dav1d from source (~20–40
-min). Subsequent runs are cached.
+1. **Go** from https://go.dev/dl/. The `go 1.25.0` directive in `go.mod`
+   fetches a matching toolchain if yours is older.
+2. **pkg-config**, as CI does (admin PowerShell, needs
+   [Chocolatey](https://chocolatey.org/install)):
+   ```powershell
+   choco install pkgconfiglite -y
+   ```
+   `devenv.sh` points `PKG_CONFIG` at `C:\ProgramData\chocolatey\bin\pkg-config.exe`
+   by absolute path, so another `pkg-config` earlier on PATH can't win.
+3. **winlibs** (Git Bash):
+   ```sh
+   mkdir -p ~/tools/mingw-go && cd ~/tools/mingw-go
+   curl -fsSLO "<winlibs URL from ci.yml>"
+   unzip -q winlibs-*.zip -d winlibs && rm winlibs-*.zip
+   ```
+4. **vcpkg**, pinned to the repo's baseline:
+   ```sh
+   git clone https://github.com/microsoft/vcpkg ~/tools/mingw-go/vcpkg
+   git -C ~/tools/mingw-go/vcpkg checkout "$(python -c "import json;print(json.load(open('vcpkg.json'))['builtin-baseline'])")"   # run from the repo root
+   ~/tools/mingw-go/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+   ```
+5. **Codec libraries**, from the repo root:
+   ```sh
+   source scripts/devenv.sh
+   ot_vcpkg_install
+   ```
+   This installs into `./vcpkg_installed/` (gitignored) using the
+   `.github/vcpkg-triplets` overlay. The first run compiles everything from
+   source (about 20 minutes); later runs reuse vcpkg's binary cache.
 
-## Build & test opentile-go
+The overlay triplet is vcpkg's stock `x64-mingw-static` plus
+`-Wa,-muse-unaligned-vector-move`, a guard against GCC bug 54412: MinGW GCC
+emits aligned AVX stores to the Win64 stack, which is only 16-byte aligned, and
+libjxl's decoder and openjph's encoder then crash intermittently with an access
+violation at `0xffffffffffffffff`. `devenv.sh` passes the same flag to cgo.
 
-Point `pkg-config` at the vcpkg libs and enable cgo:
+## Daily use
+
+In each Git Bash shell:
 
 ```sh
-export PKG_CONFIG_PATH="$PWD/vcpkg_installed/x64-mingw-static/lib/pkgconfig"
-export CGO_ENABLED=1
-export CGO_CFLAGS="-O2 -g -Wa,-muse-unaligned-vector-move"   # same guard for cgo's own C/C++
-export CGO_CXXFLAGS="$CGO_CFLAGS"
-go build ./...
-go vet ./...
-go test ./... -count=1 -timeout 30m
+source scripts/devenv.sh
+make test     # go test ./... -race -count=1 (about 4 min with sample_files)
+make vet
 ```
+
+`make` is winlibs' `mingw32-make`, wrapped by `devenv.sh` because Git Bash has
+none. `devenv.sh` puts winlibs `bin` first on PATH (for this shell only), sets `CC`,
+`CXX`, `CGO_ENABLED=1`, `CGO_CFLAGS`/`CGO_CXXFLAGS`, `PKG_CONFIG`,
+`PKG_CONFIG_PATH` and `VCPKG_ROOT`, and sets `OPENTILE_TESTDIR` when
+`sample_files/` exists. It warns if pkg-config or the codec build is missing.
+
+## Test slides
+
+Fixture-backed tests read `OPENTILE_TESTDIR/<format>/<file>` and skip when a
+slide is missing. To match CI, unpack the newest `v*` release of
+`WSILabs/wsi-fixtures` into `sample_files/`:
+
+```sh
+gh release download v8 --repo WSILabs/wsi-fixtures --pattern '*.tar' --dir /tmp/wsi-tars
+for t in /tmp/wsi-tars/*.tar; do /c/Windows/System32/tar.exe -xf "$(cygpath -w "$t")" -C sample_files; done
+```
+
+Use Windows' own `tar.exe`: Git Bash's GNU tar reads the drive-letter colon as
+a remote host. Local-only slides (e.g. legacy BIF) go in the same format
+folders; a hard link (`New-Item -ItemType HardLink`) avoids a second copy when
+the tests only read the file. Copy `ife/cervix_2x_jpeg.iris` instead, because
+it needs the `cmd/ifefixheader` patch described in `CLAUDE.md`.
 
 ## Notes
 
-- **No `-race` on Windows.** The race detector with cgo on Windows Go is
-  brittle; race coverage runs on Linux/macOS instead.
-- **Fixtures.** Fixture-backed tests need `OPENTILE_TESTDIR` pointing at a slide
-  corpus; without it those tests skip. CI downloads the public
-  `WSILabs/wsi-fixtures` corpus.
-- **Static libs.** `x64-mingw-static` statically links the codecs into the test
-  binaries. The binaries still load the toolchain's `libstdc++-6.dll`, though.
+- **`-race` works.** With this setup the full suite, all six codecs included,
+  passes under the race detector (verified 2026-11-28, Go 1.26.1). CI's Windows
+  job doesn't use `-race`; Linux and macOS CI do.
+- **Parity oracle.** `make parity` needs Python 3.12 or older (see
+  `tests/oracle/requirements.txt`); run it in WSL if Windows has a newer Python.
+- **Line endings.** `.gitattributes` keeps `*.go` LF in the working tree, since
+  gofmt rejects CRLF and `core.autocrlf=true` would otherwise convert them.
+- **Static libs.** `x64-mingw-static` links the codecs statically into the
+  test binaries. The binaries still load winlibs' `libstdc++-6.dll`.
 - **Runtime shadowing (`0xc0000139`).** If a test binary exits with
   `0xc0000139` (entry point not found) before running, it loaded a different
   MinGW `libstdc++-6.dll` than the one it was built against. Check with
-  `where.exe libstdc++-6.dll`: your compiler's `bin` must be first. Git Bash
-  puts Git for Windows' own `/mingw64/bin` (or `/ucrt64/bin`) first in every
-  shell, and Strawberry Perl ships another copy. Prepend your toolchain's
-  `bin` to PATH in the shell you test from.
+  `where.exe libstdc++-6.dll`: winlibs' `bin` must be first. Git Bash puts Git
+  for Windows' own `/mingw64/bin` first in every shell, and Strawberry Perl
+  ships another copy; `devenv.sh` prepends winlibs for you.

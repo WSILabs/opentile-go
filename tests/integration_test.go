@@ -276,6 +276,9 @@ func checkSlideAgainstFixture(t *testing.T, slide, fixturePath string) {
 				t.Errorf("associated[%d] size: got %v, want %v", i, a.Size(), exp.Size)
 			}
 			b, err := a.Bytes()
+			if testutil.NoDecode(err) {
+				continue // e.g. legacy BIF's decode-synthesized label under nocgo
+			}
 			if err != nil {
 				t.Errorf("associated[%d] Bytes: %v", i, err)
 				continue
