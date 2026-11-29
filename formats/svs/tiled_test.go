@@ -302,19 +302,21 @@ func TestMetadataOfRejectsNonSVSTiler(t *testing.T) {
 
 type fakeNonSVSTiler struct{}
 
-func (f *fakeNonSVSTiler) Format() opentile.Format                { return opentile.Format("fake") }
-func (f *fakeNonSVSTiler) Pyramids() []opentile.Pyramid           { return nil }
-func (f *fakeNonSVSTiler) Level(_, _ int) (opentile.Level, error) { return opentile.Level{}, opentile.ErrLevelOutOfRange }
-func (f *fakeNonSVSTiler) AssociatedImages() []opentile.AssociatedImage { return nil }
-func (f *fakeNonSVSTiler) Metadata() opentile.Metadata            { return opentile.Metadata{} }
-func (f *fakeNonSVSTiler) ICCProfile() []byte                     { return nil }
-func (f *fakeNonSVSTiler) Close() error                           { return nil }
-func (f *fakeNonSVSTiler) WarmLevel(_, _ int) error               { return nil }
-func (f *fakeNonSVSTiler) ImageRawTile(_, _, _, _ int) ([]byte, error) { return nil, nil }
-func (f *fakeNonSVSTiler) ImageRawTileInto(_, _, _, _ int, _ []byte) (int, error) { return 0, nil }
-func (f *fakeNonSVSTiler) ImageTileMaxSize(_, _ int) int          { return 0 }
-func (f *fakeNonSVSTiler) ImageTilePrefix(_, _ int) []byte        { return nil }
-func (f *fakeNonSVSTiler) ImageTileBodyMaxSize(_, _ int) int      { return 0 }
+func (f *fakeNonSVSTiler) Format() opentile.Format      { return opentile.Format("fake") }
+func (f *fakeNonSVSTiler) Pyramids() []opentile.Pyramid { return nil }
+func (f *fakeNonSVSTiler) Level(_, _ int) (opentile.Level, error) {
+	return opentile.Level{}, opentile.ErrLevelOutOfRange
+}
+func (f *fakeNonSVSTiler) AssociatedImages() []opentile.AssociatedImage            { return nil }
+func (f *fakeNonSVSTiler) Metadata() opentile.Metadata                             { return opentile.Metadata{} }
+func (f *fakeNonSVSTiler) ICCProfile() []byte                                      { return nil }
+func (f *fakeNonSVSTiler) Close() error                                            { return nil }
+func (f *fakeNonSVSTiler) WarmLevel(_, _ int) error                                { return nil }
+func (f *fakeNonSVSTiler) ImageRawTile(_, _, _, _ int) ([]byte, error)             { return nil, nil }
+func (f *fakeNonSVSTiler) ImageRawTileInto(_, _, _, _ int, _ []byte) (int, error)  { return 0, nil }
+func (f *fakeNonSVSTiler) ImageTileMaxSize(_, _ int) int                           { return 0 }
+func (f *fakeNonSVSTiler) ImageTilePrefix(_, _ int) []byte                         { return nil }
+func (f *fakeNonSVSTiler) ImageTileBodyMaxSize(_, _ int) int                       { return 0 }
 func (f *fakeNonSVSTiler) ImageTileBodyInto(_, _, _, _ int, _ []byte) (int, error) { return 0, nil }
 func (f *fakeNonSVSTiler) ImageTileReader(_, _, _, _ int) (io.ReadCloser, error)   { return nil, nil }
 func (f *fakeNonSVSTiler) ImageRangeTiles(_ context.Context, _, _ int) iter.Seq2[opentile.Point, opentile.TileResult] {

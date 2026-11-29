@@ -105,9 +105,9 @@ func (f *fakeStitchReader) Pyramids() []Pyramid {
 	return []Pyramid{{Levels: []Level{lvl}}}
 }
 func (f *fakeStitchReader) AssociatedImages() []AssociatedImage { return nil }
-func (f *fakeStitchReader) Metadata() Metadata                 { return Metadata{} }
-func (f *fakeStitchReader) ICCProfile() []byte                 { return nil }
-func (f *fakeStitchReader) WarmLevel(image, level int) error   { return nil }
+func (f *fakeStitchReader) Metadata() Metadata                  { return Metadata{} }
+func (f *fakeStitchReader) ICCProfile() []byte                  { return nil }
+func (f *fakeStitchReader) WarmLevel(image, level int) error    { return nil }
 func (f *fakeStitchReader) ImageRawTile(image, level, tx, ty int) ([]byte, error) {
 	return nil, errors.New("unused")
 }
@@ -185,13 +185,13 @@ func TestStitchedTileOutOfHullIsWhite(t *testing.T) {
 // *fakeStitchReader (Go would promote the layout methods).
 type noLayout struct{ inner *fakeStitchReader }
 
-func (n *noLayout) Format() Format                  { return n.inner.Format() }
-func (n *noLayout) Level(i, l int) (Level, error)   { return n.inner.Level(i, l) }
-func (n *noLayout) Pyramids() []Pyramid             { return n.inner.Pyramids() }
-func (n *noLayout) AssociatedImages() []AssociatedImage { return nil }
-func (n *noLayout) Metadata() Metadata              { return Metadata{} }
-func (n *noLayout) ICCProfile() []byte              { return nil }
-func (n *noLayout) WarmLevel(i, l int) error        { return nil }
+func (n *noLayout) Format() Format                              { return n.inner.Format() }
+func (n *noLayout) Level(i, l int) (Level, error)               { return n.inner.Level(i, l) }
+func (n *noLayout) Pyramids() []Pyramid                         { return n.inner.Pyramids() }
+func (n *noLayout) AssociatedImages() []AssociatedImage         { return nil }
+func (n *noLayout) Metadata() Metadata                          { return Metadata{} }
+func (n *noLayout) ICCProfile() []byte                          { return nil }
+func (n *noLayout) WarmLevel(i, l int) error                    { return nil }
 func (n *noLayout) ImageRawTile(i, l, x, y int) ([]byte, error) { return nil, errors.New("unused") }
 func (n *noLayout) ImageRawTileInto(i, l, x, y int, d []byte) (int, error) {
 	return 0, errors.New("unused")

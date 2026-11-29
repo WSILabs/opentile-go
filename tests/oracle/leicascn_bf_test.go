@@ -42,7 +42,7 @@ func TestBioFormatsParity_SCN(t *testing.T) {
 
 	for _, tc := range []struct {
 		filename     string
-		expectMains  int  // expected number of opentile-go Levels (= main pyramid depth)
+		expectMains  int // expected number of opentile-go Levels (= main pyramid depth)
 		expectSizeC  int
 		expectMacros int // expected AssociatedImage count
 	}{

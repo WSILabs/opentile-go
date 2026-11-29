@@ -19,11 +19,13 @@ import (
 // tile-rounded 23552 — is the canonical stitched L0 width.
 //
 // Arithmetic (see Roche BIF whitepaper §"Image stitching process", page 15):
-//   width  = 23 content columns × 1024 − 120 cumulative horizontal overlap
-//            (= 5 LEFT joints × OverlapX=24 per row, uniform across all 21 rows)
-//          = 23552 − 120 = 23432
-//   height = 21 rows × 1024 = 21504  (DP 200 has no vertical overlap; whitepaper
-//            page 15: "do not contain vertical tile overlap")
+//
+//	width  = 23 content columns × 1024 − 120 cumulative horizontal overlap
+//	         (= 5 LEFT joints × OverlapX=24 per row, uniform across all 21 rows)
+//	       = 23552 − 120 = 23432
+//	height = 21 rows × 1024 = 21504  (DP 200 has no vertical overlap; whitepaper
+//	         page 15: "do not contain vertical tile overlap")
+//
 // The 24th IFD grid column (504 tile offsets vs 483 real frames) is phantom
 // raw-frame padding (#60 core) and contributes no content.
 const (

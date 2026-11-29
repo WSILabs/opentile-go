@@ -102,11 +102,11 @@ func ceilDiv(a, b int) int {
 
 // --- format.Reader methods ---
 
-func (t *Tiler) Format() opentile.Format                { return opentile.FormatDICOM }
-func (t *Tiler) Pyramids() []opentile.Pyramid           { return []opentile.Pyramid{t.img} }
+func (t *Tiler) Format() opentile.Format                      { return opentile.FormatDICOM }
+func (t *Tiler) Pyramids() []opentile.Pyramid                 { return []opentile.Pyramid{t.img} }
 func (t *Tiler) AssociatedImages() []opentile.AssociatedImage { return t.associated }
-func (t *Tiler) Metadata() opentile.Metadata            { return t.meta }
-func (t *Tiler) ICCProfile() []byte                     { return t.icc }
+func (t *Tiler) Metadata() opentile.Metadata                  { return t.meta }
+func (t *Tiler) ICCProfile() []byte                           { return t.icc }
 
 func (t *Tiler) Level(imageIdx, level int) (opentile.Level, error) {
 	if imageIdx != 0 || level < 0 || level >= len(t.levels) {

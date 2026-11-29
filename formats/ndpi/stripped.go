@@ -137,9 +137,9 @@ func (l *strippedImage) Size() opentile.Size               { return l.size }
 func (l *strippedImage) TileSize() opentile.Size           { return l.tileSize }
 func (l *strippedImage) Grid() opentile.Size               { return l.grid }
 func (l *strippedImage) Compression() opentile.Compression { return l.compression }
-func (l *strippedImage) MPP() opentile.MPP                  { return l.mpp }
+func (l *strippedImage) MPP() opentile.MPP                 { return l.mpp }
 func (l *strippedImage) FocalPlane() float64               { return 0 }
-func (l *strippedImage) TileOverlap() opentile.Point          { return opentile.Point{} }
+func (l *strippedImage) TileOverlap() opentile.Point       { return opentile.Point{} }
 
 // TileAt is the multi-dim entry point. NDPI is 2D-only.
 func (l *strippedImage) TileAt(coord opentile.TileCoord) ([]byte, error) {

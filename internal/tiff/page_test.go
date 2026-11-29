@@ -325,12 +325,17 @@ func TestPageFloat32(t *testing.T) {
 	buf.Write([]byte{'I', 'I', 42, 0, 0x08, 0, 0, 0})
 	w16 := func(v uint16) { buf.WriteByte(byte(v)); buf.WriteByte(byte(v >> 8)) }
 	w32 := func(v uint32) {
-		buf.WriteByte(byte(v)); buf.WriteByte(byte(v >> 8))
-		buf.WriteByte(byte(v >> 16)); buf.WriteByte(byte(v >> 24))
+		buf.WriteByte(byte(v))
+		buf.WriteByte(byte(v >> 8))
+		buf.WriteByte(byte(v >> 16))
+		buf.WriteByte(byte(v >> 24))
 	}
-	w16(1)                                       // tagno=1
-	w16(65421); w16(11); w32(1); w32(0x41A00000) // Magnification FLOAT
-	w32(0)                                       // next IFD = 0
+	w16(1) // tagno=1
+	w16(65421)
+	w16(11)
+	w32(1)
+	w32(0x41A00000) // Magnification FLOAT
+	w32(0)          // next IFD = 0
 	data := buf.Bytes()
 
 	f, err := Open(bytes.NewReader(data), int64(len(data)))

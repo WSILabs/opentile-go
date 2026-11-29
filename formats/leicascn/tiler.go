@@ -115,14 +115,14 @@ func MetadataOf(v any) (*Metadata, bool) {
 type scnDirSpec struct {
 	page  *tiff.Page
 	typ   opentile.DirectoryType
-	level int    // valid when typ==DirLevel
+	level int                     // valid when typ==DirLevel
 	assoc opentile.AssociatedType // valid when typ==DirAssociated; matches AssociatedImage.Type()
 }
 
 // tiler is the Leica SCN implementation of format.Reader.
 type tiler struct {
 	md         Metadata
-	levelImpls []*compositeLevel // parallel to images[0].Levels; tile-read logic
+	levelImpls []*compositeLevel  // parallel to images[0].Levels; tile-read logic
 	images     []opentile.Pyramid // value-type pyramid/level metadata
 	associated []opentile.AssociatedImage
 	icc        []byte
@@ -137,12 +137,12 @@ type tiler struct {
 	file *tiff.File
 }
 
-func (t *tiler) Format() opentile.Format                  { return opentile.FormatLeicaSCN }
-func (t *tiler) Pyramids() []opentile.Pyramid             { return t.images }
+func (t *tiler) Format() opentile.Format                      { return opentile.FormatLeicaSCN }
+func (t *tiler) Pyramids() []opentile.Pyramid                 { return t.images }
 func (t *tiler) AssociatedImages() []opentile.AssociatedImage { return t.associated }
-func (t *tiler) Metadata() opentile.Metadata            { return t.md.Metadata }
-func (t *tiler) ICCProfile() []byte                     { return t.icc }
-func (t *tiler) Close() error                           { return nil }
+func (t *tiler) Metadata() opentile.Metadata                  { return t.md.Metadata }
+func (t *tiler) ICCProfile() []byte                           { return t.icc }
+func (t *tiler) Close() error                                 { return nil }
 
 // TIFFDirectories exposes the raw TIFF tags per IFD, lazily decoded.
 // Implements opentile's (unexported) tiffTagProvider.

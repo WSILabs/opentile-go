@@ -52,7 +52,7 @@ type fakeFactory struct {
 	makeNil bool
 }
 
-func (f *fakeFactory) Name() string                { return "decoderhandle-test-fake" }
+func (f *fakeFactory) Name() string                  { return "decoderhandle-test-fake" }
 func (f *fakeFactory) TIFFCompressionTags() []uint16 { return []uint16{0xFFFF} }
 
 func (f *fakeFactory) New() decoder.Decoder {

@@ -175,9 +175,9 @@ func (l *tiledImage) Size() opentile.Size               { return l.size }
 func (l *tiledImage) TileSize() opentile.Size           { return l.tileSize }
 func (l *tiledImage) Grid() opentile.Size               { return l.grid }
 func (l *tiledImage) Compression() opentile.Compression { return l.compression }
-func (l *tiledImage) MPP() opentile.MPP                  { return l.mpp }
+func (l *tiledImage) MPP() opentile.MPP                 { return l.mpp }
 func (l *tiledImage) FocalPlane() float64               { return 0 }
-func (l *tiledImage) TileOverlap() opentile.Point { return opentile.Point{} }
+func (l *tiledImage) TileOverlap() opentile.Point       { return opentile.Point{} }
 
 // indexOf computes the row-major tile index for (x, y) and validates the
 // tile entry's byte count. Out-of-grid coords yield ErrTileOutOfBounds;

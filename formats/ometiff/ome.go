@@ -187,8 +187,8 @@ func buildLevels(
 type omeDirSpec struct {
 	page  *tiff.Page
 	typ   opentile.DirectoryType
-	image int    // valid when typ==DirLevel; equals pyramid index k
-	level int    // valid when typ==DirLevel
+	image int                     // valid when typ==DirLevel; equals pyramid index k
+	level int                     // valid when typ==DirLevel
 	assoc opentile.AssociatedType // valid when typ==DirAssociated; matches AssociatedImage.Type()
 }
 
@@ -213,12 +213,12 @@ type tiler struct {
 	file *tiff.File
 }
 
-func (t *tiler) Format() opentile.Format                  { return opentile.FormatOMETIFF }
-func (t *tiler) Pyramids() []opentile.Pyramid             { return t.images }
+func (t *tiler) Format() opentile.Format                      { return opentile.FormatOMETIFF }
+func (t *tiler) Pyramids() []opentile.Pyramid                 { return t.images }
 func (t *tiler) AssociatedImages() []opentile.AssociatedImage { return t.associated }
-func (t *tiler) Metadata() opentile.Metadata            { return t.cross }
-func (t *tiler) ICCProfile() []byte                     { return t.icc }
-func (t *tiler) Close() error                           { return nil }
+func (t *tiler) Metadata() opentile.Metadata                  { return t.cross }
+func (t *tiler) ICCProfile() []byte                           { return t.icc }
+func (t *tiler) Close() error                                 { return nil }
 
 // TIFFDirectories exposes the raw TIFF tags per IFD, lazily decoded.
 // Implements opentile's (unexported) tiffTagProvider.

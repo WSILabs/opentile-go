@@ -29,7 +29,7 @@ func TestFrameByteLRUGetIsMRU(t *testing.T) {
 	k := func(i int) frameKey { return frameKey{posX: i} }
 	c.put(k(1), make([]byte, 100))
 	c.put(k(2), make([]byte, 100))
-	_, _ = c.get(k(1)) // touch k1 → MRU
+	_, _ = c.get(k(1))             // touch k1 → MRU
 	c.put(k(3), make([]byte, 100)) // evicts LRU, which is now k2
 	if _, ok := c.get(k(2)); ok {
 		t.Fatalf("k2 should have been evicted (k1 was touched)")

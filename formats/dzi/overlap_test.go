@@ -3,8 +3,8 @@ package dzi
 import (
 	"testing"
 
-	idzi "github.com/wsilabs/opentile-go/internal/dzi"
 	opentile "github.com/wsilabs/opentile-go"
+	idzi "github.com/wsilabs/opentile-go/internal/dzi"
 )
 
 // buildOverlapTiler constructs a Tiler directly from a synthetic manifest, no

@@ -65,7 +65,10 @@ func (sb *synthBuilder) build() (data []byte, totalTiles uint32) {
 	// Lay out tile bytes contiguously in storage order (matches the
 	// linear iteration order TILE_OFFSETS uses).
 	var tilesBlob bytes.Buffer
-	type entry struct{ off uint64; size uint32 }
+	type entry struct {
+		off  uint64
+		size uint32
+	}
 	entries := make([]entry, 0, totalTiles)
 	for _, l := range sb.layers {
 		for i := uint32(0); i < l.xTiles*l.yTiles; i++ {

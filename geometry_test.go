@@ -41,10 +41,10 @@ func TestTileCoord(t *testing.T) {
 	// Comparable-as-map-key: TileCoord is all-int so Go map keys
 	// work natively (this is one reason §11 Q2 deferred Index()).
 	m := map[TileCoord]int{
-		{X: 0, Y: 0}:                  1,
-		{X: 0, Y: 0, Z: 1}:            2,
-		{X: 1, Y: 0}:                  3,
-		{X: 0, Y: 0, Z: 1, C: 1}:      4,
+		{X: 0, Y: 0}:             1,
+		{X: 0, Y: 0, Z: 1}:       2,
+		{X: 1, Y: 0}:             3,
+		{X: 0, Y: 0, Z: 1, C: 1}: 4,
 	}
 	if m[TileCoord{X: 0, Y: 0}] != 1 || m[TileCoord{Z: 1}] != 2 || m[TileCoord{X: 1}] != 3 || m[TileCoord{Z: 1, C: 1}] != 4 {
 		t.Error("TileCoord must work as a map key with all-int field comparison")

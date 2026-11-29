@@ -20,7 +20,7 @@ type tileEntry struct {
 	img      *decoder.Image
 	err      error
 	ready    chan struct{} // closed when img/err populated; nil when entry is born ready
-	refCount int          // > 0 means "in use; do not evict"
+	refCount int           // > 0 means "in use; do not evict"
 	lruElem  *list.Element // back-pointer into the LRU list
 }
 

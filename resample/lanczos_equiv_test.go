@@ -87,8 +87,8 @@ func fillLanczosPattern(img *decoder.Image) {
 	for y := 0; y < img.Height; y++ {
 		for x := 0; x < img.Width; x++ {
 			off := y*img.Stride + x*bpp
-			img.Pix[off+0] = byte((x*7 + y*3) & 0xFF)            // diagonal ramp
-			img.Pix[off+1] = byte((x * x) & 0xFF)                // horizontal curve
+			img.Pix[off+0] = byte((x*7 + y*3) & 0xFF)                       // diagonal ramp
+			img.Pix[off+1] = byte((x * x) & 0xFF)                           // horizontal curve
 			img.Pix[off+2] = byte(int(40*math.Sin(float64(x+y)/3.0)) + 128) // high-freq
 			if bpp == 4 {
 				img.Pix[off+3] = byte((y*5 + 17) & 0xFF)
@@ -118,9 +118,9 @@ func maxChannelDiff(a, b *decoder.Image) int {
 // clamping, and upsampling.
 func TestLanczosSeparableEquivalence(t *testing.T) {
 	cases := []struct {
-		name                   string
+		name           string
 		sw, sh, dw, dh int
-		format                 decoder.PixelFormat
+		format         decoder.PixelFormat
 	}{
 		{"rgb_down_2x", 64, 64, 32, 32, decoder.PixelFormatRGB},
 		{"rgb_down_4x", 64, 64, 16, 16, decoder.PixelFormatRGB},

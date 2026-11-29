@@ -150,8 +150,8 @@ func (l *tiledImage) Compression() opentile.Compression { return l.compression }
 // is available via Tiler.Metadata() / generic.MetadataOf when the
 // source TIFF carries XResolution / YResolution / ResolutionUnit
 // tags; per-level MPP isn't a distinct concept in generic TIFFs.
-func (l *tiledImage) MPP() opentile.MPP         { return opentile.MPP{} }
-func (l *tiledImage) FocalPlane() float64      { return 0 }
+func (l *tiledImage) MPP() opentile.MPP           { return opentile.MPP{} }
+func (l *tiledImage) FocalPlane() float64         { return 0 }
 func (l *tiledImage) TileOverlap() opentile.Point { return opentile.Point{} }
 
 func (l *tiledImage) TileMaxSize() int { return l.maxTileSize }

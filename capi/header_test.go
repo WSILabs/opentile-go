@@ -136,7 +136,7 @@ func TestHeaderConstants(t *testing.T) {
 		"OT_PIXEL_RGB8": pixelRGB8, "OT_PIXEL_RGBA8": pixelRGBA8,
 		"OT_BACKING_DEFAULT": backingDefault, "OT_BACKING_MMAP": backingMmap, "OT_BACKING_PREAD": backingPread,
 		"OT_CORRUPT_TILE_ERROR": corruptTileError, "OT_CORRUPT_TILE_BLANK": corruptTileBlank,
-		"OT_DECODE_SRGB": decodeSRGB,
+		"OT_DECODE_SRGB":    decodeSRGB,
 		"OT_KERNEL_DEFAULT": 0,
 	} {
 		wantDefine(t, d, name, v)

@@ -21,9 +21,9 @@ func TestSubtileSourcePreciseCrop(t *testing.T) {
 		col, row, wantSC, wantSR, wantCX, wantCY int
 	}{
 		{0, 0, 0, 0, 0, 0},
-		{1, 1, 0, 0, 32, 43},        // qx=1→1024/32=32 exact; qy=1→round(42.5)=43 (floor gave 42)
-		{31, 31, 0, 0, 992, 1318},   // qy=31→round(1317.5)=1318 (floor gave 1302 — the ~15 px drift)
-		{32, 32, 1, 1, 0, 0},        // wraps to the next stored tile, quadrant 0
+		{1, 1, 0, 0, 32, 43},      // qx=1→1024/32=32 exact; qy=1→round(42.5)=43 (floor gave 42)
+		{31, 31, 0, 0, 992, 1318}, // qy=31→round(1317.5)=1318 (floor gave 1302 — the ~15 px drift)
+		{32, 32, 1, 1, 0, 0},      // wraps to the next stored tile, quadrant 0
 	} {
 		sc, sr, cx, cy := l.subtileSource(c.col, c.row)
 		if sc != c.wantSC || sr != c.wantSR || cx != c.wantCX || cy != c.wantCY {

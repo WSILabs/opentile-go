@@ -52,10 +52,10 @@ func TestBuildLegacyLayoutCrossAxisDrift(t *testing.T) {
 	for _, c := range []struct {
 		col, row, wantX, wantY int
 	}{
-		{0, 0, 6, 8},     // x 0+6, y 0+8
-		{1, 0, 906, 4},   // x 900+6, y 0+4
-		{2, 0, 1806, 0},  // x 1800+6, y 0+0  (the (0,0)-normalization anchor in Y)
-		{0, 1, 0, 908},   // x 0+0  (anchor in X), y 900+8
+		{0, 0, 6, 8},      // x 0+6, y 0+8
+		{1, 0, 906, 4},    // x 900+6, y 0+4
+		{2, 0, 1806, 0},   // x 1800+6, y 0+0  (the (0,0)-normalization anchor in Y)
+		{0, 1, 0, 908},    // x 0+0  (anchor in X), y 900+8
 		{2, 1, 1800, 900}, // x 1800+0, y 900+0
 	} {
 		x, y, ok := l.TileOrigin(c.col, c.row)
@@ -139,8 +139,8 @@ func TestBuildLegacyLayoutMultiAOI(t *testing.T) {
 		ImageInfos: []bifxml.ImageInfo{mk(true, 2, 0, 100), mk(false, 3, 0, 0), mk(true, 2, 5000, 100)},
 		AoiOrigins: []bifxml.AoiOrigin{
 			{Index: 0, OriginX: 0, OriginY: 0},
-			{Index: 1, OriginX: 2048, OriginY: 0},    // unscanned → global cols 2..4, no tiles
-			{Index: 2, OriginX: 5120, OriginY: 0},    // start_col = 5 → global cols 5,6
+			{Index: 1, OriginX: 2048, OriginY: 0}, // unscanned → global cols 2..4, no tiles
+			{Index: 2, OriginX: 5120, OriginY: 0}, // start_col = 5 → global cols 5,6
 		},
 	}
 	l := BuildLayout(StitchInput{Cols: 7, Rows: 1, TileW: 1000, TileH: 1000, EncodeInfo: ei, Generation: GenerationLegacyIScan})

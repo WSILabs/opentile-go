@@ -2,7 +2,8 @@
 // run manually (not by `go test`) to prepare a development machine.
 //
 // Usage:
-//     OPENTILE_TESTDIR=$PWD/testdata/slides go run ./tests/download -slide CMU-1-Small-Region
+//
+//	OPENTILE_TESTDIR=$PWD/testdata/slides go run ./tests/download -slide CMU-1-Small-Region
 package main
 
 import (
