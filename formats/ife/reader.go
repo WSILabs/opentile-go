@@ -37,14 +37,14 @@ const TileSidePixels = 256
 // FileHeader is the 38-byte fixed header at file offset 0 of every IFE
 // v1.0 file.
 type FileHeader struct {
-	MagicBytes       uint32
-	Recovery         uint16
-	FileSize         uint64
-	ExtensionMajor   uint16
-	ExtensionMinor   uint16
-	FileRevision     uint32
-	TileTableOffset  uint64
-	MetadataOffset   uint64
+	MagicBytes      uint32
+	Recovery        uint16
+	FileSize        uint64
+	ExtensionMajor  uint16
+	ExtensionMinor  uint16
+	FileRevision    uint32
+	TileTableOffset uint64
+	MetadataOffset  uint64
 }
 
 const fileHeaderSize = 38

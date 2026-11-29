@@ -8,6 +8,29 @@ on:
   workflow_dispatch:
 
 jobs:
+  gofmt:
+    name: gofmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          # gofmt comes from setup-go's Go, not the go.mod toolchain, so pin
+          # it to go.mod's version explicitly.
+          go-version-file: go.mod
+          cache: false
+
+      - name: gofmt -l (all modules)
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "::error::gofmt needed on:"; echo "$unformatted"
+            echo "Fix with: gofmt -w ."
+            exit 1
+          fi
+
   test:
     name: test (Go ${{ matrix.go }} / ${{ matrix.os }})
     runs-on: ${{ matrix.os }}

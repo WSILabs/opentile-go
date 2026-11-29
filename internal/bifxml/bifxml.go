@@ -107,7 +107,7 @@ type Frame struct {
 
 // AoiOrigin is the pixel origin for one AOI region, from <AoiOrigin><AOI<N>>.
 type AoiOrigin struct {
-	Index           int
+	Index            int
 	OriginX, OriginY int
 }
 
@@ -174,7 +174,7 @@ func parseIScanAttrs(attrs []xml.Attr, s *IScan) {
 		"ScanWhitePoint": {}, "Z-layers": {}, "Z-spacing": {},
 		"BuildVersion": {}, "BuildDate": {}, "UnitNumber": {},
 		"UserName": {},
-		"Mode": {}, // consumed but not typed
+		"Mode":     {}, // consumed but not typed
 	}
 	for _, a := range attrs {
 		name := a.Name.Local

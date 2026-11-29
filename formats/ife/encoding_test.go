@@ -9,10 +9,10 @@ import (
 
 func TestCompressionFromEncoding(t *testing.T) {
 	for _, tc := range []struct {
-		name        string
-		in          uint8
-		want        opentile.Compression
-		wantErrSub  string
+		name       string
+		in         uint8
+		want       opentile.Compression
+		wantErrSub string
 	}{
 		{"iris", encodingIRIS, opentile.CompressionIRIS, ""},
 		{"jpeg", encodingJPEG, opentile.CompressionJPEG, ""},

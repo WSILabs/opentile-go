@@ -33,9 +33,9 @@ func buildNDPIPrefix(t *testing.T, restartInterval, imgW, imgH int, sampH, sampV
 	buf.Write([]byte{0x03, 0x11, 0x01})
 	// SOS: FF DA | length = 2 + 1 + 2*n + 3 = 12 for n=3
 	buf.Write([]byte{0xFF, 0xDA, 0x00, 0x0C, 0x03})
-	buf.Write([]byte{0x01, 0x00}) // Y: Td/Ta
-	buf.Write([]byte{0x02, 0x11}) // Cb
-	buf.Write([]byte{0x03, 0x11}) // Cr
+	buf.Write([]byte{0x01, 0x00})       // Y: Td/Ta
+	buf.Write([]byte{0x02, 0x11})       // Cb
+	buf.Write([]byte{0x03, 0x11})       // Cr
 	buf.Write([]byte{0x00, 0x3F, 0x00}) // Ss, Se, Ah/Al
 	// Simulate "one byte of scan data" that should NOT appear in the patched
 	// header; NDPIStripeJPEGHeader must stop at the SOS payload boundary.

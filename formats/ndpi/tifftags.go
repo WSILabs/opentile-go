@@ -15,7 +15,7 @@ import (
 type ndpiDirSpec struct {
 	page  *tiff.Page
 	typ   opentile.DirectoryType
-	level int    // valid when typ==DirLevel; equals levelIdx at construction
+	level int                     // valid when typ==DirLevel; equals levelIdx at construction
 	assoc opentile.AssociatedType // valid when typ==DirAssociated; matches AssociatedImage.Type()
 }
 

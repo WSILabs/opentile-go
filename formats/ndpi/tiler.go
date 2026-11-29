@@ -45,7 +45,7 @@ type tiler struct {
 	associated []opentile.AssociatedImage
 	icc        []byte
 	dirSpecs   []ndpiDirSpec // page→role mapping captured at Open; used by TIFFDirectories
-	file       *tiff.File   // retained for Validate; may be nil for unit-test tilers
+	file       *tiff.File    // retained for Validate; may be nil for unit-test tilers
 }
 
 func (t *tiler) Format() opentile.Format                      { return opentile.FormatNDPI }

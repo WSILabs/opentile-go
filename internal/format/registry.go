@@ -12,8 +12,8 @@ type entry struct {
 }
 
 var (
-	regMu    sync.RWMutex
-	reg      []entry
+	regMu       sync.RWMutex
+	reg         []entry
 	regFallback []entry
 )
 

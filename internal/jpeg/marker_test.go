@@ -52,11 +52,11 @@ func TestScanSOSReturnsScanSegment(t *testing.T) {
 	// Payload holding the SOS parameters (length minus 2 bytes). It does
 	// NOT walk the entropy-coded scan data — caller uses ReadScan for that.
 	data := []byte{
-		0xFF, 0xD8,                   // SOI
+		0xFF, 0xD8, // SOI
 		0xFF, 0xDA, 0x00, 0x08, 1, 2, 3, 4, 5, 6, // SOS len=8, payload 6 bytes
 		// entropy-coded scan (byte-stuffed): the iterator should NOT read this
 		0x11, 0x22, 0x33, 0xFF, 0x00, 0x44,
-		0xFF, 0xD9,                   // EOI
+		0xFF, 0xD9, // EOI
 	}
 	var sosPayload []byte
 	for seg, err := range Scan(bytes.NewReader(data)) {

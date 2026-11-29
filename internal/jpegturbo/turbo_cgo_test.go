@@ -140,7 +140,6 @@ func TestCropWithBackgroundLuminanceWhite(t *testing.T) {
 	}
 }
 
-
 // TestFillFrameWhite confirms FillFrame with luminance=1.0 produces a
 // solid-near-white image. Mirrors the parity check Python opentile's
 // JpegFiller.fill_image performs when filling a sparse Philips tile.

@@ -287,16 +287,22 @@ type omeChannel struct {
 // raw OMEMetadata.Images slice via ometiff.MetadataOf.
 //
 // Fields populated:
+//
 //   - MPP.X/Y from <Pixels PhysicalSizeX/Y> + Unit (with
 //     unit conversion via convertToMicrons); MPP.Symmetric() returns
 //     the value when X == Y.
+//
 //   - ImageDescription from <Image><Description> (verbatim).
+//
 //   - AcquisitionDateTime from <Image><AcquisitionDate> (ISO 8601 —
 //     RFC3339 with optional sub-seconds).
+//
 //   - Magnification from the resolved <ObjectiveSettings>→<Objective>
 //     NominalMagnification (preferred) or CalibratedMagnification
 //     (fallback when NominalMagnification is zero / absent).
+//
 //   - Properties[ome.creator] from <OME Creator> root attribute.
+//
 //   - Properties[ome.uuid] from <OME UUID> root attribute.
 //
 //   - ScannerManufacturer / ScannerModel / ScannerSerial from the primary

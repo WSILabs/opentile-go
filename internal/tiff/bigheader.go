@@ -7,11 +7,12 @@ import "fmt"
 // the correct endianness set.
 //
 // BigTIFF layout (TIFF 6.0 Appendix, BigTIFF extension):
-//   bytes 0..1   byte order (II/MM) — already consumed
-//   bytes 2..3   magic 43          — already consumed
-//   bytes 4..5   offset size (must be 8)
-//   bytes 6..7   constant (must be 0)
-//   bytes 8..15  first IFD offset (uint64)
+//
+//	bytes 0..1   byte order (II/MM) — already consumed
+//	bytes 2..3   magic 43          — already consumed
+//	bytes 4..5   offset size (must be 8)
+//	bytes 6..7   constant (must be 0)
+//	bytes 8..15  first IFD offset (uint64)
 func parseBigTIFFHeader(b *byteReader, littleEndian bool) (header, error) {
 	offsetSize, err := b.uint16(4)
 	if err != nil {

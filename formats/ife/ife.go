@@ -36,4 +36,3 @@ func matchIFE(r io.ReaderAt, size int64) error {
 func openIFEFormat(r io.ReaderAt, size int64, cfg *format.Config) (format.Reader, error) {
 	return openIFE(r, size, cfg)
 }
-

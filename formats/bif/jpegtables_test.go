@@ -41,8 +41,8 @@ func TestTileJPEGTablesSpliced(t *testing.T) {
 	data := buildBIFLikeBigTIFF(t, []iFDSpec{
 		{xmp: []byte(`<iScan ScannerModel="VENTANA DP 200" ScanRes="0.25"/>`), description: "Label_Image"},
 		{
-			description:       "level=0 mag=40 quality=95",
-			imageWidth:        16, imageLength: 16,
+			description: "level=0 mag=40 quality=95",
+			imageWidth:  16, imageLength: 16,
 			tileWidth: 16, tileLength: 16,
 			tileBytesOverride: jpegTablesTestTileScan,
 			jpegTables:        jpegTablesTestTables,
@@ -93,8 +93,8 @@ func TestTileNoJPEGTablesPassthrough(t *testing.T) {
 	data := buildBIFLikeBigTIFF(t, []iFDSpec{
 		{xmp: []byte(`<iScan ScannerModel="VENTANA DP 200" ScanRes="0.25"/>`), description: "Label_Image"},
 		{
-			description:       "level=0 mag=40 quality=95",
-			imageWidth:        16, imageLength: 16,
+			description: "level=0 mag=40 quality=95",
+			imageWidth:  16, imageLength: 16,
 			tileWidth: 16, tileLength: 16,
 			tileBytesOverride: jpegTablesTestTileScan,
 			// no jpegTables
@@ -121,8 +121,8 @@ func TestTileReaderJPEGTablesSpliced(t *testing.T) {
 	data := buildBIFLikeBigTIFF(t, []iFDSpec{
 		{xmp: []byte(`<iScan ScannerModel="VENTANA DP 200"/>`), description: "Label_Image"},
 		{
-			description:       "level=0 mag=40 quality=95",
-			imageWidth:        16, imageLength: 16,
+			description: "level=0 mag=40 quality=95",
+			imageWidth:  16, imageLength: 16,
 			tileWidth: 16, tileLength: 16,
 			tileBytesOverride: jpegTablesTestTileScan,
 			jpegTables:        jpegTablesTestTables,

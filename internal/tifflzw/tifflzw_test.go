@@ -58,7 +58,6 @@ func TestRoundTrip(t *testing.T) {
 	}
 }
 
-
 // TestRoundTripLSB exercises the LSB byte-order branch of writer/reader.
 // Vendored from golang.org/x/image/tiff/lzw alongside MSB; opentile only
 // uses MSB (TIFF), but keeping LSB working preserves the upstream contract

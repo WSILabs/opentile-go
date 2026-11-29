@@ -7,7 +7,7 @@ type fakeLayoutReader struct {
 }
 
 func (f *fakeLayoutReader) TileOrigin(level, col, row int) (int, int, bool) {
-	return f.originX + col*100, row*100, true
+	return f.originX + col*100, row * 100, true
 }
 func (f *fakeLayoutReader) TilesIntersecting(level, x, y, w, h int) []struct{ Col, Row int } {
 	return []struct{ Col, Row int }{{0, 0}}

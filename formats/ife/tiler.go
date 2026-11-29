@@ -135,7 +135,7 @@ type tiler struct {
 	layerCumulative  []uint64      // prefix sum of x_tiles*y_tiles in FILE order
 	tileOffsets      []TileEntry
 	r                io.ReaderAt
-	levelImpls       []*levelImpl      // parallel to images[0].Levels; tile-read logic
+	levelImpls       []*levelImpl       // parallel to images[0].Levels; tile-read logic
 	images           []opentile.Pyramid // value-type pyramid/level metadata
 
 	md         Metadata
@@ -143,7 +143,7 @@ type tiler struct {
 	icc        []byte
 }
 
-func (t *tiler) Format() opentile.Format    { return opentile.FormatIFE }
+func (t *tiler) Format() opentile.Format      { return opentile.FormatIFE }
 func (t *tiler) Pyramids() []opentile.Pyramid { return t.images }
 
 func (t *tiler) Level(image, level int) (opentile.Level, error) {

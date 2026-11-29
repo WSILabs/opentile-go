@@ -61,14 +61,14 @@ func buildTiledTIFFWithBadOffset(t *testing.T) []byte {
 	}
 
 	entries := []entry{
-		{tagImageWidth, tShort, 1, 256},  // 256-pixel wide
-		{tagImageLength, tShort, 1, 256}, // 256-pixel tall
-		{tagBitsPerSample, tShort, 1, 8}, // 8 bits per sample
-		{tagCompression, tShort, 1, 1},   // Compression=1 (None)
-		{tagPhotometric, tShort, 1, 2},   // RGB
+		{tagImageWidth, tShort, 1, 256},    // 256-pixel wide
+		{tagImageLength, tShort, 1, 256},   // 256-pixel tall
+		{tagBitsPerSample, tShort, 1, 8},   // 8 bits per sample
+		{tagCompression, tShort, 1, 1},     // Compression=1 (None)
+		{tagPhotometric, tShort, 1, 2},     // RGB
 		{tagSamplesPerPixel, tShort, 1, 3}, // 3 samples (RGB)
-		{tagTileWidth, tShort, 1, 256},   // tile width
-		{tagTileLength, tShort, 1, 256},  // tile height
+		{tagTileWidth, tShort, 1, 256},     // tile width
+		{tagTileLength, tShort, 1, 256},    // tile height
 		// TileOffsets: the one tile's data starts at a huge offset — past EOF.
 		{tagTileOffsets, tLong, 1, 0xFFFF_FF00},
 		// TileByteCounts: plausible size (256*256*3 = 196608).

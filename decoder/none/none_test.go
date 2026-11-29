@@ -20,8 +20,8 @@ func TestRegistered(t *testing.T) {
 func TestDecodeRGBPassthrough(t *testing.T) {
 	// Uncompressed: bytes ARE the pixels. 2x2 RGB.
 	src := []byte{
-		1, 2, 3, 4, 5, 6,        // row 0: two pixels
-		7, 8, 9, 10, 11, 12,     // row 1: two pixels
+		1, 2, 3, 4, 5, 6, // row 0: two pixels
+		7, 8, 9, 10, 11, 12, // row 1: two pixels
 	}
 	f, _ := decoder.Get("none")
 	d := f.New()

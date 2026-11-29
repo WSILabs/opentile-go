@@ -14,9 +14,9 @@ import (
 // SeriesInfo summarizes one WSM series discovered under a path.
 type SeriesInfo struct {
 	SeriesUID     string
-	LevelCount    int     // number of VOLUME instances (≈ pyramid levels)
-	InstanceCount int     // number of WSM instances in the series (all roles)
-	Manufacturer  string  // from a VOLUME instance
+	LevelCount    int    // number of VOLUME instances (≈ pyramid levels)
+	InstanceCount int    // number of WSM instances in the series (all roles)
+	Manufacturer  string // from a VOLUME instance
 	Model         string
 	Magnification float64 // ObjectivePower
 }

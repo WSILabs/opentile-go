@@ -10,9 +10,9 @@ func TestParseSOFYCbCr420(t *testing.T) {
 	// 3 components, each: id, sampling (H<<4|V), quant-id.
 	// Y: H=2 V=2, Cb: 1/1, Cr: 1/1 → 4:2:0 subsampling.
 	payload := []byte{
-		0x08,             // precision
-		0x02, 0x00,       // height 512
-		0x03, 0x00,       // width 768
+		0x08,       // precision
+		0x02, 0x00, // height 512
+		0x03, 0x00, // width 768
 		0x03,             // 3 components
 		0x01, 0x22, 0x00, // Y id=1 H=2 V=2 qt=0
 		0x02, 0x11, 0x01, // Cb id=2 H=1 V=1 qt=1
